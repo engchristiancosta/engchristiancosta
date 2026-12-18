@@ -771,3 +771,60 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
   .footer-logo-img { height: 48px; }
   .sobre-logo-watermark img { height: 40px; }
 }
+
+/* ══════════════════════════════════════════════════
+   AJUSTES v3.3
+   ─ portfólio em 3 colunas, proporção 3:2 (as pranchas não são cortadas)
+   ─ legenda do portfólio visível em telas de toque
+   ─ painel de avaliações enquanto não há depoimentos reais
+   ─ foco visível para navegação por teclado
+══════════════════════════════════════════════════ */
+.portfolio-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:none}
+.port-item{aspect-ratio:3/2;background:var(--gray-50)}
+.port-item.port-large{grid-row:auto;aspect-ratio:3/2}
+@media(hover:none){
+  .port-overlay{opacity:1;background:linear-gradient(to top,rgba(8,30,54,.85) 0%,rgba(8,30,54,.15) 45%,transparent 70%)}
+  .port-overlay p{display:none}
+}
+
+.reviews-empty{
+  grid-column:1/-1;display:flex;align-items:center;gap:22px;
+  background:var(--white);border:1px solid var(--gray-100);border-radius:var(--r-lg);
+  padding:28px 32px;max-width:720px;margin:0 auto;box-shadow:var(--shadow-sm)
+}
+.reviews-empty svg{flex-shrink:0}
+.reviews-empty strong{display:block;font-family:var(--font-d);font-size:20px;font-weight:700;color:var(--blue-dark);margin-bottom:6px}
+.reviews-empty p{font-size:14.5px;color:var(--gray-500);line-height:1.65}
+
+a:focus-visible,button:focus-visible{outline:2px solid #7DC3FF;outline-offset:3px;border-radius:4px}
+
+/* Imagens de serviço: cor de fundo enquanto carregam (ou se falharem) */
+.card-featured-img,.service-card-img,.empresas-img-wrap,.sobre-img-frame,.hero-photo-frame{background:var(--blue-pale)}
+
+@media(max-width:1100px){
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .portfolio-grid{grid-template-columns:1fr}
+  .reviews-empty{flex-direction:column;text-align:center;padding:24px 20px}
+}
+
+/* Eyebrow em blocos alinhados à esquerda: a linha da direita ficava solta na borda */
+.sobre-content .eyebrow,.empresas-content .eyebrow{display:table}
+/* CTA final: título quebrava "imóvel" sozinho na linha */
+.cta-final h2{max-width:780px}
+/* Renders e pranchas próprios: fundo branco e enquadramento sem cortar a edificação */
+.card-featured-img{background:#fff}
+.card-featured-img img[src="projetos.jpg"]{object-fit:contain;padding:18px}
+.empresas-img-wrap img[src="apoio-tecnico.jpg"]{object-fit:contain;background:#fff;padding:24px}
+@media(min-width:901px){.empresas-img-wrap{aspect-ratio:4/3}}
+
+/* Mobile: texto do hero vazava para a direita; passos do "Como funciona" espremidos em 3 colunas */
+.hero-inner>*{min-width:0}
+@media(max-width:900px){
+  .hero-eyebrow{align-items:flex-start}
+  .hero-eyebrow span:last-child{line-height:1.6}
+  .step{display:grid;grid-template-columns:62px 1fr;column-gap:16px;row-gap:2px;align-items:start}
+  .step-icon{grid-row:1/3}
+  .step h3{margin:8px 0 2px}
+}

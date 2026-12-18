@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════
-   CHRISTIAN COSTA ENGENHARIA — script.js (v3.1)
+   CHRISTIAN COSTA ENGENHARIA — script.js (v3.3)
    ═══════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -89,5 +89,17 @@
   });
 
   sections.forEach(function(s) { secObs.observe(s); });
+
+  /* ── Fecha o menu mobile com Esc ou ao voltar para desktop ── */
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) toggleMenu(false);
+  });
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 900 && mobileMenu.classList.contains('open')) toggleMenu(false);
+  });
+
+  /* ── Ano atual no rodapé ── */
+  var ano = document.getElementById('ano');
+  if (ano) ano.textContent = new Date().getFullYear();
 
 })();

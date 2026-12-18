@@ -1,53 +1,47 @@
-# Christian Costa Engenharia Civil — Site Institucional (v3.1)
+# Christian Costa Engenharia Civil — Site Institucional (v3.3)
 
-Evolução do site v2/v3 com logos integrados, correções de legibilidade e refinamentos visuais.
+Site estático em HTML, CSS e JavaScript puro, publicado no GitHub Pages:
+https://engchristiancosta.github.io/engchristiancosta/
 
 ## Arquivos
 
 ```
-cc-v3/
-├── index.html            # Estrutura completa (9 seções)
-├── style.css             # Estilos (70% branco, azul como acento)
-├── script.js             # Menu mobile, navbar, animações, nav ativo
-├── vercel.json           # Configuração de deploy
-├── logo-branco.png       # Logo branca — navbar e rodapé  ✅ incluída
-├── logo-colorido.png     # Logo colorida — seção Sobre    ✅ incluída
-└── README.md
+index.html            # Estrutura completa (10 seções)
+style.css             # Estilos (70% branco, azul como acento) — ajustes v3.3 no final
+script.js             # Menu mobile, navbar, animações, nav ativo, ano do rodapé
+vercel.json           # Só é usado se o site for publicado na Vercel
+logo-branco.png       # Logo branca — navbar, rodapé, marca d'água
+logo-colorido.png     # Logo colorida — seção Sobre e ícone da aba
+foto-christian.jpg    # Foto do engenheiro — hero e Sobre
+projetos.jpg          # Card destaque (recorte do portfolio-09)
+apartamento.jpg       # Card Reforma (recorte do portfolio-07)
+apoio-tecnico.jpg     # Card Apoio Técnico e seção Empresas (recorte do portfolio-08)
+portfolio-04.jpg … portfolio-09.jpg   # Portfólio (trabalhos reais)
 ```
 
-## Imagens para adicionar
+## Imagens que ainda faltam
 
-Coloque os arquivos abaixo **na mesma pasta** do `index.html`.  
-O site já está configurado para buscá-los pelos nomes exatos.  
-Enquanto não existem, carrega automaticamente imagens Unsplash de placeholder.
+Enquanto não existem, o site usa uma foto do Unsplash no lugar (ou deixa o item oculto).
 
-| Arquivo | Onde aparece |
-|---|---|
-| `foto-christian.jpg` | Hero (card do engenheiro) e Seção Sobre |
-| `regularizacao.jpg` | Card destaque — Regularização de Imóveis |
-| `projetos.jpg` | Card — Projetos Residenciais |
-| `apartamento.jpg` | Card — Reforma de Apartamentos |
-| `laudos.jpg` | Card — Laudos e Vistorias |
-| `apoio-tecnico.jpg` | Card — Apoio Técnico e seção Para Empresas |
-| `portfolio-01.jpg` | Portfólio — item grande (Regularização) |
-| `portfolio-02.jpg` | Portfólio — Projeto Arquitetônico |
-| `portfolio-03.jpg` | Portfólio — Reforma de Apartamento |
-| `portfolio-04.jpg` | Portfólio — Levantamento As Built |
-
-> **Dica de proporção:** fotos de serviços idealmente em 16:10 · portfólio em 4:3 · foto do engenheiro em 3:4 (retrato).
-
-## Logos
-
-| Arquivo | Uso | Observação |
+| Arquivo | Onde aparece | Situação atual |
 |---|---|---|
-| `logo-branco.png` | Navbar + rodapé | PNG com fundo transparente. O CSS aplica `filter: brightness(0) invert(1)` — garante branco puro mesmo em versão colorida |
-| `logo-colorido.png` | Seção Sobre | Exibida sobre fundo branco |
+| `regularizacao.jpg` | Card Regularização de Imóveis | foto Unsplash |
+| `laudos.jpg` | Card Laudos e Vistorias | foto Unsplash |
+| `portfolio-01.jpg`, `-02`, `-03`, `-10` | Portfólio | **itens ocultos** (comentados no HTML) para não mostrar banco de imagens como trabalho realizado |
 
-## Como publicar no Vercel
+Boas opções: foto de vistoria em campo (fissura com régua/fissurômetro, sem identificar o imóvel), habite-se/planta aprovada com dados do cliente cobertos, levantamento com trena laser.
+Proporção ideal: serviços 16:10 · portfólio 3:2 (as pranchas atuais já são 3:2) · foto do engenheiro 3:4.
+Antes de publicar foto de imóvel de cliente, peça autorização.
 
-1. Acesse [vercel.com](https://vercel.com) → **Add New → Project**
-2. Faça upload da pasta (com as imagens incluídas) ou conecte ao GitHub
-3. Deploy automático — `vercel.json` já configurado
+## Avaliações do Google
+
+Os 3 cards de exemplo ficam ocultos e o site mostra um painel que leva ao perfil do Google.
+Para publicar avaliações reais: em `index.html`, seção `7 · DEPOIMENTOS`, tire os cards do comentário, cole nome/texto/data reais e apague o bloco `reviews-empty`.
+
+## Como publicar
+
+GitHub Pages publica automaticamente a cada alteração na branch `main` (leva 1–2 minutos).
+`vercel.json` não interfere no GitHub Pages.
 
 ## Contato configurado
 
@@ -55,6 +49,7 @@ Enquanto não existem, carrega automaticamente imagens Unsplash de placeholder.
 - **E-mail:** eng.christiancosta@outlook.com
 - **Instagram:** @eng.christiancosta
 - **LinkedIn:** linkedin.com/in/christian-costa-041047137/
+- **Registro:** CREA-SP 5070257177
 
 ---
-Código HTML/CSS/JS puro · Sem frameworks · Pronto para Vercel
+Código HTML/CSS/JS puro · Sem frameworks

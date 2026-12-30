@@ -135,7 +135,6 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
 /* Logo versão branca (navbar + footer) */
 .logo-white{
   height:42px;width:auto;max-width:180px;object-fit:contain;
-  filter:brightness(0) invert(1)  /* garante branco mesmo que o PNG seja colorido */
 }
 
 /* Logo colorida na seção Sobre */
@@ -752,8 +751,6 @@ button{border:none;background:none;cursor:pointer;font-family:inherit}
   width: auto;
   max-width: 220px;
   object-fit: contain;
-  filter: brightness(0) invert(1);
-  opacity: .9;
 }
 .footer-logo-fallback {
   display: none;
@@ -827,4 +824,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #7DC3FF;outline-offset:3p
   .step{display:grid;grid-template-columns:62px 1fr;column-gap:16px;row-gap:2px;align-items:start}
   .step-icon{grid-row:1/3}
   .step h3{margin:8px 0 2px}
+}
+
+/* ── AJUSTES 30/12/2026 ─────────────────────────────
+   Logo branca 2026 (branco + azul claro, sem filtro), ícones de linha
+   no lugar dos emojis e Diferenciais em 4 colunas. */
+.card-ico{
+  width:42px;height:42px;border-radius:50%;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--blue-pale);color:var(--blue)
+}
+.card-ico svg{width:21px;height:21px}
+@media (min-width:1101px){
+  .dif-grid{grid-template-columns:repeat(4,1fr)}
 }
